@@ -10,12 +10,19 @@ abstract class ServiceInterface
     protected $prefix;
     protected $commands = [];
     protected $envVars = [];
-
+    protected $mobile = false;
     protected $conn = null;
 
-    public function __construct()
+    public function __construct($mobile = false)
     {
-        $this->envVars = self::getEnvVars();
+        $this->mobile = $mobile;
+        Log::info("Service Start " . $this->prefix . ' ' . $this->mobile);
+        if ($mobile) {
+            $this->envVars = self::getEnvVarsMobile();
+        } else {
+            $this->envVars = self::getEnvVars();
+        }
+
     }
 
 

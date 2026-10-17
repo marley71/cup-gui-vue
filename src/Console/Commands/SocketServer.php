@@ -38,7 +38,7 @@ class SocketServer extends Command {
     {
         parent::__construct();
         //$this->wb = new WebSocketServer();
-        
+
     }
 
     public function handle() {
@@ -97,9 +97,10 @@ class SocketServer extends Command {
     protected function runWssLoopMobile() {
         $httpServer = new HttpServer(
             new WsServer(
-                new WebSocketServer()
+                new WebSocketServer(true)
             )
         );
+
         $server = IoServer::factory(
             $httpServer,
             env('VUEAPP_WEBSOCKET_PORT_MOBILE', 7071)
@@ -273,9 +274,3 @@ class SocketServer extends Command {
         }
     }
 }
-
-
-
-
-
-

@@ -9,13 +9,14 @@ class WebSocketServer implements MessageComponentInterface
 {
     protected $clients;
     protected $services = [];
+    protected $mobile = false;
 
-    public function __construct()
+    public function __construct($mobile=false)
     {
         $this->clients = new \SplObjectStorage;
         $servicesClass = config('cup-gui-vue.services',[]);
         foreach ($servicesClass as $srvCls) {
-            $obj = new $srvCls();
+            $obj = new $srvCls($mobile);
             $this->services[$obj->getPrefix()] = $obj;
         }
     }

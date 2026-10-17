@@ -14,9 +14,10 @@ use Ratchet\ConnectionInterface;
 
 class DbService extends ServiceInterface
 {
-    public function __construct()
+    public function __construct($mobile=false)
     {
-        parent::__construct();
+        parent::__construct($mobile);
+        $this->mobile = $mobile;
         $this->envVars = [];
         $this->prefix = 'db';
         $this->commands = [
@@ -353,5 +354,3 @@ class DbService extends ServiceInterface
         }
     }
 }
-
-

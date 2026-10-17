@@ -1,0 +1,7 @@
+{
+  "name": "mobile-v4",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}

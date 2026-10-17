@@ -46,15 +46,18 @@ return [
             "VITE_RETURN_URL_LOGIN" => '/dashboard',
             "VITE_VERSION" => env('VUEAPP_VERSION','1.0.0'),
         ],
-        'mobile_local' => [ 
+        'mobile_local' => [
             "VITE_APP_USE_API"=>1,
             "VITE_APP_DYNAMIC_ENV"=>"/data/dynamic-conf.json",
             "VITE_APP_DEV_MENU"=>1,
             "VITE_API_MENU"=>"/api/app-menu",
+            "VITE_MODE"=> "dev",
             "VITE_WEBSOCKET_SERVER"=>"ws://" .  env('VUEAPP_DOMAIN','localhost') . ':' . env('VUEAPP_WEBSOCKET_PORT',7071),
             "VITE_WEB_SOCKET_SERVICES"=>"system,db,roles",   // servizi da utilizzare un sottoinsieme dei services definiti sopra
+            "APP_TARGET"=> env('APP_URL','localhost'),
+            "APP_PORT"=> env('VUEAPP_PORT','8001'),  // porta in ascolto del server npm vite
         ],
-        'mobile_production' => [ 
+        'mobile_production' => [
             "VITE_APP_USE_API"=>1,
             "VITE_APP_DYNAMIC_ENV"=>"/data/dynamic-conf.json",
             "VITE_APP_DEV_MENU"=>0,

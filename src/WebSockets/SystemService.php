@@ -7,9 +7,12 @@ use Ratchet\ConnectionInterface;
 
 class SystemService extends ServiceInterface
 {
-    public function __construct()
+    protected $mobile = false;
+
+    public function __construct($mobile=false)
     {
-        parent::__construct();
+        parent::__construct($mobile);
+        $this->mobile = $mobile;
         $this->envVars = [];
         $this->prefix = 'system';
         $this->commands = [
@@ -53,7 +56,7 @@ class SystemService extends ServiceInterface
                 $shell_command = dirname(__FILE__) . '/shell_commands/deploy.sh';
                 $shell_param = $action;
                 //echo "command " . $shell_command .  " shell param " . $shell_param;
-                $result = Process::forever()->env(self::getEnvVars())
+                $result = Process::forever()->env($this->mobile?self::getEnvMobileVars():self::getEnvVars())
                     ->run('bash ' . "$shell_command $shell_param", function (string $type, string $output) use ($action) {
                         //echo $output;
                         $response = [
@@ -96,6 +99,10 @@ class SystemService extends ServiceInterface
             'APPLICATION_PATH' => config('cup-gui-vue.application_path')
         ]);
     }
+
+    public static function getEnvVarsMobile() {
+        return array_merge(parent::getEnvVarsMobile(),[
+            'APPLICATION_PATH' => config('cup-gui-vue.application_path_mobile')
+        ]);
+    }
 }
-
-
