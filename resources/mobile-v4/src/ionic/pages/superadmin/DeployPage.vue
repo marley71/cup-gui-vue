@@ -1,50 +1,55 @@
 <template>
-    <div>
-        <Popover ref="help">
-            <pre v-if="info" class="h-20rem overflow-auto">{{info}}</pre>
-            <ProgressSpinner v-else></ProgressSpinner>
-        </Popover>
-        <Card v-if="connected">
-            <template #title>
-                Servizi
-            </template>
-            <template #content>
-                <div class="flex justify-content-end">
+    <ion-page>
+        <ion-content class="ion-padding">
+            <div>
+                <Popover ref="help">
+                    <pre v-if="info" class="h-20rem overflow-auto">{{info}}</pre>
+                    <ProgressSpinner v-else></ProgressSpinner>
+                </Popover>
+                <Card v-if="connected">
+                    <template #title>
+                        Servizi
+                    </template>
+                    <template #content>
+                        <div class="flex justify-content-end">
 
+                        </div>
+                        <Tabs v-model:value="activeService">
+                            <TabList>
+                                <Tab v-for="(service,index) in services" :key="service" :value="index">
+                                    {{service }}
+                                </Tab>
+                            </TabList>
+                            <TabPanels>
+                                <TabPanel v-for="(service,index) in services" :key="service" :value="index">
+                                    <div v-if="parseInt(activeService)===0" >
+                                        <i class="fa fa-question-circle cursor-pointer" @click="toggleHelp"></i>
+                                        <SystemService ref="ss" v-if="service==='system'"  :data="serviceResponse['system']"  @call-action="callService"></SystemService>
+                                    </div>
+                                    <div v-if="parseInt(activeService)===1" >
+                                        <i class="fa fa-question-circle cursor-pointer" @click="toggleHelp"></i>
+                                        <DbService ref="db"  :data="serviceResponse['db']"  @call-action="callService"></DbService>
+                                    </div>
+
+                                    <div v-if="parseInt(activeService)===2"  >
+                                        <i class="fa fa-question-circle cursor-pointer" @click="toggleHelp"></i>
+                                        <RolesService ref="rs" v-if="service==='roles'"  :data="serviceResponse['roles']"  @call-action="callService"></RolesService>
+                                    </div>
+                                </TabPanel>
+                            </TabPanels>
+                        </Tabs>
+                    </template>
+                </Card>
+                <div v-else>
+                    <ProgressSpinner></ProgressSpinner>
                 </div>
-                <Tabs v-model:value="activeService">
-                    <TabList>
-                        <Tab v-for="(service,index) in services" :key="service" :value="index">
-                            {{service }}
-                        </Tab>
-                    </TabList>
-                    <TabPanels>
-                        <TabPanel v-for="(service,index) in services" :key="service" :value="index">
-                            <div v-if="parseInt(activeService)===0" >
-                                <i class="fa fa-question-circle cursor-pointer" @click="toggleHelp"></i>
-                                <SystemService ref="ss" v-if="service==='system'"  :data="serviceResponse['system']"  @call-action="callService"></SystemService>
-                            </div>
-                            <div v-if="parseInt(activeService)===1" >
-                                <i class="fa fa-question-circle cursor-pointer" @click="toggleHelp"></i>
-                                <DbService ref="db"  :data="serviceResponse['db']"  @call-action="callService"></DbService>
-                            </div>
-
-                            <div v-if="parseInt(activeService)===2"  >
-                                <i class="fa fa-question-circle cursor-pointer" @click="toggleHelp"></i>
-                                <RolesService ref="rs" v-if="service==='roles'"  :data="serviceResponse['roles']"  @call-action="callService"></RolesService>
-                            </div>
-                        </TabPanel>
-                    </TabPanels>
-                </Tabs>
-            </template>
-        </Card>
-        <div v-else>
-            <ProgressSpinner></ProgressSpinner>
-        </div>
-    </div>
+            </div>
+        </ion-content>
+    </ion-page>
 </template>
 
 <script>
+import { IonPage, IonContent } from '@ionic/vue'
 import cs from 'cupparis-primevue'
 import Utility from "@/application/services/Utility.js";
 import ProgressSpinner from 'primevue/progressspinner';
@@ -54,7 +59,7 @@ import RolesService from "./components/RolesService.vue";
 var connection = null;
 export default {
     name: "DeployPage",
-    components: {ProgressSpinner,DbService,SystemService,RolesService},
+    components: {IonPage, IonContent, ProgressSpinner,DbService,SystemService,RolesService},
     mounted() {
         let that = this;
         that.connect();

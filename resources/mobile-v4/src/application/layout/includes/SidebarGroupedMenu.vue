@@ -14,12 +14,12 @@
           </ion-item>
           <div class="accordion-content" slot="content">
             <ion-list lines="none" class="menu-inner-list">
-              <template v-for="child in mainItem.items" :key="child.mId">
+              <template v-for="child in mainItem.items || []" :key="child.mId">
                 <!-- Link interno (router) -->
                 <ion-item
                   v-if="child.to"
                   button
-                  :router-link="child.to"
+                  :router-link="child.to || ''"
                   @click="closeMenu"
                   class="menu-item"
                   :class="{ highlight: isRouteActive(child.to) }"
@@ -55,10 +55,10 @@
                       </ion-item>
                       <ion-list lines="none" class="menu-inner-list" slot="content">
                         <ion-item
-                          v-for="(item, idx) in child.items"
+                          v-for="(item, idx) in child.items || []"
                           :key="`${child.mId}-${idx}`"
                           button
-                          :router-link="item.to"
+                          :router-link="item.to || ''"
                           @click="closeMenu"
                           class="menu-item nested"
                           :class="{ highlight: isRouteActive(item.to) }"
@@ -80,7 +80,7 @@
         <ion-item
           v-else
           button
-          :router-link="mainItem.to"
+          :router-link="mainItem.to || ''"
           @click="closeMenu"
           class="menu-item menu-item-top"
           :class="{ highlight: isRouteActive(mainItem.to) }"
@@ -112,33 +112,34 @@ import cs from 'cupparis-primevue';
 import { SidebarGroupedStatus } from './SidebarGroupedStatus';
 import {userApp} from "@/application/stores/userApp";
 
-interface MenuItem {
+interface MenuNode {
   mId?: number;
   label?: string;
   icon?: string;
   to?: string;
   href?: string;
   target?: string;
-  items?: MenuItem[];
+  items?: MenuNode[];
 }
 
 const route = useRoute();
 const menuStatus = SidebarGroupedStatus();
 const user = ref({})
-const menu = ref<MenuItem[]>([]);
+const menu = ref<MenuNode[]>([]);
+const openedMap = menuStatus.opened as Record<string, boolean>;
 
-function buildMenu() {
-  let items: MenuItem[] = [];
+function buildMenu(): MenuNode[] {
+  let items: MenuNode[] = [];
   if (import.meta.env.VITE_MODE === 'dev') {
-    items.push(menuSuperAdmin as MenuItem);
+    items.push(menuSuperAdmin as MenuNode);
   }
-  items = items.concat((cs.CrudVars.env.appMenu || []) as MenuItem[]);
+  const appMenu = (cs.CrudVars.env.appMenu || []) as MenuNode[];
+  items = items.concat(appMenu);
   let mId = 0;
-  for (let i = 0; i < items.length; i++) {
-    items[i].mId = mId++;
-    const subItems = items[i].items || [];
-    for (let j = 0; j < subItems.length; j++) {
-      subItems[j].mId = mId++;
+  for (const item of items) {
+    item.mId = mId++;
+    for (const sub of item.items || []) {
+      sub.mId = mId++;
     }
   }
   return items;
@@ -146,25 +147,20 @@ function buildMenu() {
 
 
 
-function isOpened(id: string | number | undefined) {
-  const opened = menuStatus.opened as Record<string, boolean>;
-  return Boolean(opened[String(id)]);
-}
-
 const openedLevel1 = computed(() => {
   return menu.value
     .filter((m) => m.items)
-    .map((m) => String(m.mId))
-    .filter((id) => isOpened(id));
+    .map((m) => String((m as Record<string, number>).mId))
+    .filter((id) => openedMap[id]);
 });
 
 const openedLevel2 = computed(() => {
   const ids: string[] = [];
   menu.value.forEach((m) => {
-    const items = m.items || [];
+    const items = (m.items as Array<Record<string, unknown>>) || [];
     items.forEach((child) => {
-      if (child.items && isOpened(child.mId)) {
-        ids.push(String(child.mId));
+      if (child.items && openedMap[String(child.mId)]) {
+        ids.push(String((child as Record<string, number>).mId));
       }
     });
   });
@@ -177,7 +173,7 @@ function onAccordionChangeLevel1(ev: CustomEvent) {
   menu.value
     .filter((m) => m.items)
     .forEach((m) => {
-      const id = m.mId as number;
+      const id = (m as Record<string, number>).mId;
       menuStatus.setOpen(id, value.includes(String(id)));
     });
 }
@@ -196,8 +192,7 @@ function closeMenu() {
 
 function isRouteActive(to?: string): boolean {
   if (!to) return false;
-  const path = typeof to === 'object' && to !== null && 'path' in to ? (to as { path: string }).path : to;
-  return route.path === path || route.path.startsWith(path + '/');
+  return route.path === to || route.path.startsWith(to + '/');
 }
 
 onMounted(() => {

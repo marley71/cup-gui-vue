@@ -31,5 +31,9 @@ npm-debug.log*
 /plugins
 /www
 /android
+/ios
 
 cupparis-primevue
+
+/releases
+*.apk

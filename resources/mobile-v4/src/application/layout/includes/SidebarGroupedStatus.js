@@ -4,7 +4,6 @@ export const SidebarGroupedStatus = defineStore('SidebarGroupedStatus', {
 
     state: () => {
         return {
-            /** @type {Record<string, boolean>} */
             opened : {},
             selected : '',
         }

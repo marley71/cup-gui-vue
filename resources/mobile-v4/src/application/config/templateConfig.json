@@ -1,19 +1,21 @@
 {
-    "layout": "TabLayout",
+    "layout": "TopbarLayout",
     "layouts": {
-        "TabLayout": "Layout con tab"
+        "TabLayout": "Layout con tab",
+        "TopbarLayout": "Layout single pagecon topbar"
     },
     "layoutsConf": {
-        "TabLayout": []
+        "TabLayout": [],
+        "TopbarLayout": []
     },
-    "theme": "Aura",
+    "theme": "Material",
     "themes": {
         "Aura": "Aura",
         "Lara": "Lara",
         "Nora": "Nora",
         "Material": "Material"
     },
-    "themeColor": "blueColor",
+    "themeColor": "orangeColor",
     "themeColors": {
         "defaultColor": "Colori di default (indigo)",
         "orangeColor": "Arancio",

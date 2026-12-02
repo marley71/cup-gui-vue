@@ -5,18 +5,18 @@ export default () => {
     return {
         viewInModal : true,
         "modelName" : "user",
-        autoUpdateHash : false,
+        autoUpdateHash : true,
         "search": {
             "modelName" : "user",
             "type" : "v-search",
             'actions' : ['action-search'],
             fields : ['roles|id'],
             //"fields": ["id","name","email","email_verified_at","banned"],
-            // "fieldsConfig": {
-            //     'roles|id' : {
-            //         type: 'w-multi-select',
-            //     }
-            // },
+            "fieldsConfig": {
+                'roles|id' : {
+                    type: 'w-select',
+                }
+            },
         },
         "list": {
             "modelName" : "user",

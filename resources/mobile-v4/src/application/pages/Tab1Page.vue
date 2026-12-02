@@ -1,23 +1,17 @@
 <template>
   <ion-page>
-    <ion-header>
-      <ion-toolbar>
-        <ion-title>Tab 1a</ion-title>
-      </ion-toolbar>
-    </ion-header>
-    <ion-content :fullscreen="true">
-      <ion-header collapse="condense">
-        <ion-toolbar>
-          <ion-title size="large">Tab 1b</ion-title>
-        </ion-toolbar>
-      </ion-header>
-
-      <ExploreContainer name="Tab 1 page" />
+    <ion-content class="ion-padding">
+      <!-- <ExploreContainer name="Tab 1 page" /> -->
+      <v-list :conf="confList"></v-list>
     </ion-content>
   </ion-page>
 </template>
 
 <script setup lang="ts">
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/vue';
+import {ref} from 'vue';
+import cs from "cupparis-primevue";
+import { IonPage, IonContent } from '@ionic/vue';
 import ExploreContainer from '@/application/components/ExploreContainer.vue';
+console.debug(cs.CrudVars);
+const confList = ref(cs.CrudVars.modelConfs.ModelUser().list);
 </script>

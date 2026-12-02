@@ -11,49 +11,46 @@ let routes: Array<RouteRecordRaw> = [
   {
     path: '/',
     redirect: '/tabs/tab1',
-    },
-    {
-      path: '/logout',
-      name: 'logout',
-      component: () => import('@/application/pages/auth/Logout.vue'),
-    },
+  },
   {
-    path: '/tabs/',
-    component: ApplicationLayout,
-    meta: { requiredAuth: true },
-    children: [
-      {
-        path: '',
-        redirect: '/tabs/tab1',
-      },
-      {
-        path: 'tab1',
-        component: () => import('@/application/pages/Tab1Page.vue'),
-      },
-      {
-        path: 'tab2',
-        component: () => import('@/application/pages/Tab2Page.vue'),
-      },
-      {
-        path: 'tab3',
-        component: () => import('@/application/pages/Tab3Page.vue'),
-      },
-      {
-        path: 'profilo',
-        name: 'profilo',
-        component: () => import('@/application/pages/auth/Profilo.vue'),
-      },
-    ],
+    path: '/tabs',
+    redirect: '/tabs/tab1',
   },
   ...CorePages,
-  ...SuperAdminPages,
 ];
 routes = routes.concat([
   {
       path: '/',
-      //component: SidebarLayout,
+      // Un solo ApplicationLayout per tab, manage/* e admin/*.
+      // Due parent distinti rimontano ion-menu: dopo la navigazione resta nascosto
+      // finché non si ricarica la pagina.
       component : ApplicationLayout,
-      children: cs.routerConf,    // routes della libreria cupparis le facciamo tutte con utente loggato
+      children: [
+          {
+            path: '/tabs/tab1',
+            component: () => import('@/application/pages/Tab1Page.vue'),
+          },
+          {
+            path: '/tabs/tab2',
+            component: () => import('@/application/pages/Tab2Page.vue'),
+          },
+          {
+            path: '/tabs/tab3',
+            component: () => import('@/application/pages/Tab3Page.vue'),
+          },
+          {
+            path: '/tabs/logout',
+            name: 'logout',
+            component: () => import('@/application/pages/auth/Logout.vue'),
+          },
+          {
+            path: '/tabs/profilo',
+            name: 'profilo',
+            component: () => import('@/application/pages/auth/Profilo.vue'),
+          },
+          ...SuperAdminPages,
+          ...cs.routerConf,
+      ],
       meta : {
           requiredAuth : true,
       }

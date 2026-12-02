@@ -70,7 +70,7 @@ function mountApp(error: boolean) {
       router.push('/error');
   } else {
       console.debug('Applicazione installata senza errori redirect to /')
-      router.push('/tabs/tab1');
+      //router.push('/tabs/tab1');
   }
 }
 

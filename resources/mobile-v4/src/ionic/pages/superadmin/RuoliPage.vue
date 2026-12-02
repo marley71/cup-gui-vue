@@ -1,4 +1,6 @@
 <template>
+    <ion-page>
+    <ion-content class="ion-padding">
     <div>
         <v-list :conf="rolesConf"></v-list>
         <v-list ref="pView" :conf="permissionsConf">
@@ -92,32 +94,32 @@
             </template>
         </DataView>
 
-    </div>
-
-
-
-    <Dialog v-model:visible="display" :modal="true" :style="{width: '40vw'}">
-        <template #header>
-            <h3>{{ title }}</h3>
-        </template>
-        <div class="flex mb-3">
-            <label>Modello</label>
-            <Select class="w-7 ml-2" v-model="modelSelected" :options="modelOptions"
-            optionLabel="label" optionValue="id" @change="modelSelect"/>
-        </div>
-        <div class="grid">
-            <div class="col-2" v-for="(permission) in permissions" :key="permessi.id">
-                <Checkbox v-model="permissionsSelected" :value="permission.code" />
-                <label>{{permission.label}}</label>
+        <Dialog v-model:visible="display" :modal="true" :style="{width: '40vw'}">
+            <template #header>
+                <h3>{{ title }}</h3>
+            </template>
+            <div class="flex mb-3">
+                <label>Modello</label>
+                <Select class="w-7 ml-2" v-model="modelSelected" :options="modelOptions"
+                optionLabel="label" optionValue="id" @change="modelSelect"/>
             </div>
-        </div>
-        <template #footer>
-            <Button :label="cupparis.CrudCore.translate('app.ok')" icon="pi pi-check" autofocus v-on:click="addPermessi()" />
-        </template>
-    </Dialog>
+            <div class="grid">
+                <div class="col-2" v-for="(permission) in permissions" :key="permessi.id">
+                    <Checkbox v-model="permissionsSelected" :value="permission.code" />
+                    <label>{{permission.label}}</label>
+                </div>
+            </div>
+            <template #footer>
+                <Button :label="cupparis.CrudCore.translate('app.ok')" icon="pi pi-check" autofocus v-on:click="addPermessi()" />
+            </template>
+        </Dialog>
+    </div>
+    </ion-content>
+    </ion-page>
 </template>
 <script setup>
 import {ref, onMounted, watch} from 'vue'
+import { IonPage, IonContent } from '@ionic/vue'
 import cupparis from 'cupparis-primevue'
 import DataView from "primevue/dataview";
 import Checkbox from "primevue/checkbox";

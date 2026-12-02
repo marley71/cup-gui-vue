@@ -29,16 +29,21 @@ else
             echo "call sass application dir $CLIENT_DIR"
             sass "$CLIENT_DIR/public/layout/css"
             sass "$CLIENT_DIR/public/theme"
-
-#            sass --update public/layout:public/layout
-#            sass --update public/theme:public/theme
-#            sass --update "$APPLICATION_PATH/public/layout:public/layout/"
-#            sass --update "$APPLICATION_PATH/public/theme:public/theme/"
             ;;
         publish)
             echo "publish application in $CLIENT_DIR"
             cd $CLIENT_DIR
             sh publish.sh
+            ;;
+        create-android-app)
+            echo "create android app in $CLIENT_DIR"
+            cd $CLIENT_DIR
+            bash create-android-app.sh
+            ;;
+        create-ios-app)
+            echo "create ios app in $CLIENT_DIR"
+            cd $CLIENT_DIR
+            bash create-ios-app.sh
             ;;
 #         pattern3)
 #            Statement(s) to be executed if pattern3 matches

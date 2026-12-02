@@ -39,6 +39,18 @@ class SystemService extends ServiceInterface
                 ],
             ],
         ];
+        if ($this->mobile) {
+            $this->commands[] = [
+                'command' => 'create-android-app',
+                'description' => 'Crea la cartella android per la compilazione dell\'app Android',
+                'params' => [],
+            ];
+            $this->commands[] = [
+                'command' => 'create-ios-app',
+                'description' => 'Crea la cartella ios per la compilazione dell\'app iOS',
+                'params' => [],
+            ];
+        }
     }
 
     /**
@@ -52,11 +64,13 @@ class SystemService extends ServiceInterface
         switch ($action) {
             case 'publish':
             case 'translate':
+            case 'create-android-app':
+            case 'create-ios-app':
             //case 'templates':
                 $shell_command = dirname(__FILE__) . '/shell_commands/deploy.sh';
                 $shell_param = $action;
                 //echo "command " . $shell_command .  " shell param " . $shell_param;
-                $result = Process::forever()->env($this->mobile?self::getEnvMobileVars():self::getEnvVars())
+                $result = Process::forever()->env($this->mobile?self::getEnvVarsMobile():self::getEnvVars())
                     ->run('bash ' . "$shell_command $shell_param", function (string $type, string $output) use ($action) {
                         //echo $output;
                         $response = [
@@ -79,7 +93,7 @@ class SystemService extends ServiceInterface
                 $config = Arr::get(Arr::get($data,'params',[]),'config',[]);
                 Log::info('config ');
                 Log::info(print_r($config,true));
-                $guiFolder = config('cup-gui-vue.application_path');
+                $guiFolder = $this->mobile?config('cup-gui-vue.application_path_mobile'):config('cup-gui-vue.application_path');
                 file_put_contents($guiFolder.'/src/application/config/templateConfig.json',json_encode($config,JSON_PRETTY_PRINT));
                 $response = [
                     'msg' => "configurazione salvata in " . $guiFolder.'/src/application/config/templateConfig.json',

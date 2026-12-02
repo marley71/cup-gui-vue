@@ -1,7 +1,7 @@
 <template>
+    <ion-page>
+    <ion-content class="ion-padding">
     <div>
-
-    </div>
     <Tree :value="nodes" class="w-full md:w-30rem"></Tree>
     <div class="grid">
         <div class="col-12">
@@ -51,10 +51,14 @@
             </div>
         </div>
     </div>
+    </div>
+    </ion-content>
+    </ion-page>
 </template>
 
 <script setup>
 import {ref,onMounted,onUnmounted} from "vue";
+import { IonPage, IonContent } from '@ionic/vue';
 import Utility from "@/application/services/Utility.js";
 import cs from "cupparis-primevue";
 import JsToCode from "@/ionic/services/JsToCode";

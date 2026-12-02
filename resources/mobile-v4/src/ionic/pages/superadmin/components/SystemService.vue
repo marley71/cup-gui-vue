@@ -166,6 +166,24 @@ export default {
                 params : []
             });
         },
+        createAndroidApp() {
+            this.commandAccordion = '0';
+            this.reset('create-android-app');
+            this.$emit('call-action',{
+                service : 'system',
+                action : 'create-android-app',
+                params : []
+            });
+        },
+        createIosApp() {
+            this.commandAccordion = '0';
+            this.reset('create-ios-app');
+            this.$emit('call-action',{
+                service : 'system',
+                action : 'create-ios-app',
+                params : []
+            });
+        },
         translate() {
             this.commandAccordion = '0';
             this.reset('translate');
@@ -232,7 +250,9 @@ export default {
     <div class="flex flex-col">
         <div>
             <div class="flex gap-2">
-                <Button label="Publish" @click="publish"></Button>
+                <Button label="Publish Web App" @click="publish"></Button>
+                <Button label="Create Android App" @click="createAndroidApp"></Button>
+                <Button label="Create iOS App" @click="createIosApp"></Button>
                 <Button label="Aggiorna traduzioni" @click="translate"></Button>
 <!--                <Button label="Compilazione Templates" @click="templates"></Button>-->
                 <Button label="Salva configurazione" @click="saveConfig"></Button>
