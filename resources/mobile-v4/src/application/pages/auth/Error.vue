@@ -1,4 +1,6 @@
 <template>
+    <ion-page>
+    <ion-content class="ion-padding">
     <div class="exception-body error">
         <div class="exception-panel">
             <div class="exception-content">
@@ -10,6 +12,8 @@
             </div>
         </div>
     </div>
+    </ion-content>
+    </ion-page>
 </template>
 
 <script>

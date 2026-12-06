@@ -5,21 +5,29 @@ export default [
         component : ApplicationLayout,
         children: [
             {
-                path: '/',
-                name: 'dashboard',
-                component: () => import('./pages/Tab1Page.vue'),
+                path: '',
+                name: 'dashboard-root',
+                component: () => import('./pages/DashBoard.vue'),
                 meta : {
                     requiredAuth : true,
                 }
             },
-            // {
-            //     path: '/pagina-linkata',
-            //     name: 'pagina-linkata',
-            //     component: () => import('./pages/PaginaLinkata.vue'),
-            //     meta : {
-            //         requiredAuth : true,
-            //     }
-            // },
+            {
+                path: '/dashboard',
+                name: 'dashboard',
+                component: () => import('./pages/DashBoard.vue'),
+                meta : {
+                    requiredAuth : true,
+                }
+            },
+            {
+                path: '/pagina-linkata',
+                name: 'pagina-linkata',
+                component: () => import('./pages/PaginaLinkata.vue'),
+                meta : {
+                    requiredAuth : true,
+                }
+            },
             // {
             //     path: '/componenti-custom',
             //     name: 'componenti-custom',

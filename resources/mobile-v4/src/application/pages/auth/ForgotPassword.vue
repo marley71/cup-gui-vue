@@ -63,6 +63,8 @@ function sendEmail() {
 </script>
 
 <template>
+      <ion-page>
+        <ion-content class="ion-padding">
   <div class="bg-surface-50 dark:bg-surface-950 px-6 py-20 md:px-20 lg:px-80">
     <div
         class="bg-surface-0 dark:bg-surface-900 p-8 md:p-12 shadow-sm rounded-2xl w-full max-w-[48rem] mx-auto flex flex-col gap-8">
@@ -118,7 +120,8 @@ function sendEmail() {
       </div>
     </div>
   </div>
-
+</ion-content>
+</ion-page>
 </template>
 
 <!--<script>-->

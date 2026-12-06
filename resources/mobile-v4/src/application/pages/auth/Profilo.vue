@@ -1,4 +1,6 @@
 <template>
+    <ion-page>
+    <ion-content class="ion-padding">
     <Card>
         <template #title>
             Profilo
@@ -39,12 +41,15 @@
             </Dialog>
         </template>
     </Card>
+    </ion-content>
+    </ion-page>
 
 </template>
 <script setup>
 import cupparis from 'cupparis-primevue'
 import {ref,onMounted} from 'vue';
 import { useRouter } from 'vue-router';
+import { IonPage, IonContent } from '@ionic/vue';
 
 const router = useRouter();
 const userData = ref({})

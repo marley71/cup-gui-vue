@@ -7,23 +7,28 @@ export default [
         component: LoginLayout,
         children: [
             {
-                path: '',
+                path: '/auth',
                 redirect: { name: 'login' },
             },
             {
-                path: 'login',
+                path: '/auth/login',
                 name: 'login',
                 component: () => import('@/application/pages/auth/Login.vue')
             },
             {
-                path: 'access',
+                path: '/auth/access',
                 name: 'accessDenied',
                 component: () => import('@/application/pages/auth/Access.vue')
             },
             {
-                path: 'error',
+                path: '/auth/error',
                 name: 'authError',
                 component: () => import('@/application/pages/auth/Error.vue')
+            },
+            {
+                path: '/auth/profilo',
+                name: 'profilo',
+                component: () => import('@/application/pages/auth/Profilo.vue')
             },
         ]
     },

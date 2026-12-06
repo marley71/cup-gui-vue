@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 #
-# Crea la cartella ios/ con i sorgenti nativi iOS (Capacitor).
+# Crea i sorgenti nativi iOS (Capacitor) nella cartella indicata da
+# capacitor.config.ts (ios.path, default ios/).
 # Non compila: l'archivio si fa dopo su Mac con Xcode.
 #
 # Uso (su macOS, dalla cartella mobile-v4):
 #   ./create-ios-app.sh
 #
 # Requisiti sulla macchina dove gira lo script:
+#   Node.js >= 20 (Capacitor CLI 7). Se la shell è più vecchia, lo script
+#   usa l'installazione nvm più recente che soddisfa il requisito.
 #   Xcode (command line tools) e CocoaPods
 #     xcode-select --install
 #     brew install cocoapods
@@ -16,7 +19,94 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${ROOT_DIR}"
 
-APPLE_DIR="${ROOT_DIR}/ios"
+node_version_key() {
+  local ver="$1" maj min pat
+  IFS=. read -r maj min pat <<<"${ver}"
+  maj="${maj%%[^0-9]*}"
+  min="${min%%[^0-9]*}"
+  pat="${pat%%[^0-9]*}"
+  echo $(( maj * 1000000 + min * 1000 + pat ))
+}
+
+# Capacitor CLI 7 rifiuta Node < 20. Preferisce il node già nel PATH se basta,
+# altrimenti l'installazione nvm (o Homebrew) più recente >= 20.
+ensure_node_for_capacitor() {
+  local current_version="assente"
+  local current_key=0
+  if command -v node >/dev/null 2>&1; then
+    current_version="$(node -v)"
+    current_key="$(node_version_key "${current_version#v}")"
+  fi
+  if [[ "${current_key}" -ge 20000000 ]]; then
+    return 0
+  fi
+
+  local best_bin="" best_key=0
+  local dir bin ver key
+  shopt -s nullglob
+  for dir in "${HOME}/.nvm/versions/node"/v*; do
+    bin="${dir}/bin/node"
+    [[ -x "${bin}" ]] || continue
+    ver="$("${bin}" -p 'process.versions.node')"
+    key="$(node_version_key "${ver}")"
+    if [[ "${key}" -ge 20000000 && "${key}" -gt "${best_key}" ]]; then
+      best_key="${key}"
+      best_bin="${dir}/bin"
+    fi
+  done
+  shopt -u nullglob
+
+  local extra
+  for extra in /opt/homebrew/bin/node /usr/local/bin/node; do
+    [[ -x "${extra}" ]] || continue
+    ver="$("${extra}" -p 'process.versions.node')"
+    key="$(node_version_key "${ver}")"
+    if [[ "${key}" -ge 20000000 && "${key}" -gt "${best_key}" ]]; then
+      best_key="${key}"
+      best_bin="$(dirname "${extra}")"
+    fi
+  done
+
+  if [[ -n "${best_bin}" ]]; then
+    export PATH="${best_bin}:${PATH}"
+    hash -r
+    echo "Node ${current_version} non basta per Capacitor (serve >= 20)."
+    echo "Uso $(node -v) da ${best_bin}/node"
+    return 0
+  fi
+
+  cat >&2 <<EOF
+Capacitor CLI richiede Node.js >= 20.
+Versione attuale: ${current_version}
+
+  nvm install 20
+  nvm use 20
+
+Poi rilancia ./create-ios-app.sh
+EOF
+  exit 1
+}
+
+ensure_node_for_capacitor
+
+# capacitor.config.ts può spostare la piattaforma (qui: ios.path = 'apple').
+IOS_REL="ios"
+if [[ -f "${ROOT_DIR}/capacitor.config.ts" ]]; then
+  parsed_ios="$(awk '
+    $0 ~ /ios:[[:space:]]*\{/ { in_ios = 1 }
+    in_ios && $0 ~ /path:/ {
+      if (match($0, /['\''"][^'\''"]+['\''"]/)) {
+        print substr($0, RSTART + 1, RLENGTH - 2)
+        exit
+      }
+    }
+    in_ios && $0 ~ /^[[:space:]]*}/ { exit }
+  ' "${ROOT_DIR}/capacitor.config.ts")"
+  if [[ -n "${parsed_ios}" ]]; then
+    IOS_REL="${parsed_ios}"
+  fi
+fi
+APPLE_DIR="${ROOT_DIR}/${IOS_REL}"
 IOS_PACKAGE_VERSION="7.4.3"
 
 echo "============================================================"
@@ -68,11 +158,11 @@ fi
 
 echo ""
 if [[ ! -d "${APPLE_DIR}/App" ]]; then
-  echo "------------ 2/2  npx cap add ios (cartella ios/) ---------------"
+  echo "------------ 2/2  npx cap add ios (cartella ${IOS_REL}/) ---------------"
   npx cap add ios
 else
   echo "------------ 2/2  npx cap sync ios ---------------"
-  echo "Cartella ios già presente: aggiorno i sorgenti web."
+  echo "Cartella ${IOS_REL} già presente: aggiorno i sorgenti web."
   npx cap sync ios
 fi
 

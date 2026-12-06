@@ -59,7 +59,8 @@ export default () => {
                                 this.value = '<i class="fa fa-2x fa-circle-xmark text-red-600"></i>';
                                 break;
                             case 2:
-                                this.value = '<img src="/assets/spinner.gif" class="w-10 h-10">';
+                                this.value = '<i class="fa-2x fa-solid fa-spinner icon-spin"></i>';
+                                //this.value = '<img src="/assets/spinner.gif" class="w-10 h-10">';
                                 break;
                         }
                         

@@ -47,7 +47,7 @@
                     :multiple="true"
                     expand="compact"
                     class="nested-accordion"
-                    @ionChange="(ev) => onAccordionChangeLevel2(ev, [String(child.mId)])"
+                    @ionChange.stop="(ev) => onAccordionChangeLevel2(ev, [String(child.mId)])"
                   >
                     <ion-accordion :value="String(child.mId)">
                       <ion-item slot="header" class="menu-sub-header">
@@ -179,6 +179,7 @@ function onAccordionChangeLevel1(ev: CustomEvent) {
 }
 
 function onAccordionChangeLevel2(ev: CustomEvent, groupIds: string[]) {
+  ev.stopPropagation();
   const value = ev.detail.value as string[];
   if (!Array.isArray(value)) return;
   groupIds.forEach((id) => {

@@ -63,3 +63,14 @@
         padding-inline-end: 0.5rem;
     }
 }
+
+@keyframes icon-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.icon-spin {
+    display: inline-block;
+    animation: icon-spin 1.4s linear infinite;
+}

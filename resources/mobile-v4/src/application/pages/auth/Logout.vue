@@ -1,5 +1,9 @@
 <template>
+    <ion-page>
+    <ion-content class="ion-padding">
     <ProgressSpinner />
+    </ion-content>
+    </ion-page>
 </template>
 <script>
 import cupparis from 'cupparis-primevue'
